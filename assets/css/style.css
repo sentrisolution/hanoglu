@@ -71,16 +71,6 @@ body.is-ready .loader__inner { opacity: 0; transform: translateY(-20px); }
 body.is-ready .loader__panel--t { transform: translateY(-100%); }
 body.is-ready .loader__panel--b { transform: translateY(100%); }
 
-/* Cursor */
-.cursor { position: fixed; top: 0; left: 0; z-index: 999; pointer-events: none; display: none; }
-.cursor__dot, .cursor__ring { position: absolute; top: 0; left: 0; border-radius: 50%; transform: translate(-50%, -50%); }
-.cursor__dot { width: 6px; height: 6px; background: var(--gold); }
-.cursor__ring { width: 36px; height: 36px; border: 1px solid rgba(192, 146, 50, .6); display: grid; place-items: center; transition: width .35s var(--ease), height .35s var(--ease), background .35s, border-color .35s; }
-.cursor__ring em { font-style: normal; font-size: 13px; font-weight: 700; color: var(--green-800); opacity: 0; transition: opacity .2s; }
-.cursor.is-view .cursor__ring { width: 84px; height: 84px; background: var(--gold-300); border-color: transparent; }
-.cursor.is-view .cursor__ring em { opacity: 1; }
-.cursor.is-link .cursor__ring { width: 56px; height: 56px; border-color: var(--gold); }
-@media (hover: hover) and (pointer: fine) { .cursor { display: block; } }
 
 /* Header */
 .hdr { position: fixed; top: 0; left: 0; right: 0; z-index: 100; transition: transform .5s var(--ease), background .4s; }
@@ -190,7 +180,7 @@ body.is-ready .hcard--3 { transition-delay: .65s; }
 /* Categories */
 .cats { padding: clamp(100px, 12vw, 160px) 0; position: relative; }
 .cats__list { border-top: 1px solid rgba(29, 26, 22, .15); }
-.cat { display: grid; grid-template-columns: 70px 1fr 1.1fr; align-items: center; gap: 24px; padding: 34px 0; border-bottom: 1px solid rgba(29, 26, 22, .15); position: relative; cursor: none; transition: padding .5s var(--ease), color .4s; }
+.cat { display: grid; grid-template-columns: 70px 1fr 1.1fr; align-items: center; gap: 24px; padding: 34px 0; border-bottom: 1px solid rgba(29, 26, 22, .15); position: relative; transition: padding .5s var(--ease), color .4s; }
 .cat::before { content: ""; position: absolute; inset: 0; background: var(--green-800); transform: scaleY(0); transform-origin: bottom; transition: transform .55s var(--ease); z-index: -1; }
 .cat:hover { color: var(--cream); padding-left: 28px; padding-right: 28px; }
 .cat:hover::before { transform: scaleY(1); transform-origin: top; }

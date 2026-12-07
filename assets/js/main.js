@@ -44,18 +44,9 @@
   const hdr = $('.hdr');
   let lastY = 0;
 
-  /* Custom cursor */
-  const cur = $('.cursor');
+  /* Mouse position */
   const mouse = { x: innerWidth / 2, y: innerHeight / 2 };
-  const ring = { x: mouse.x, y: mouse.y };
   addEventListener('mousemove', e => { mouse.x = e.clientX; mouse.y = e.clientY; }, { passive: true });
-  if (fine) {
-    document.addEventListener('mouseover', e => {
-      const t = e.target;
-      cur.classList.toggle('is-view', !!t.closest('.g, .hz__item, .spot__media'));
-      cur.classList.toggle('is-link', !!t.closest('a, button') && !t.closest('.g, .hz__item'));
-    });
-  }
 
   /* Magnetic buttons */
   if (fine && !reduce) {
@@ -166,13 +157,6 @@
     hdr.classList.toggle('is-hidden', y > lastY && y > 500 && !body.classList.contains('nav-open'));
     lastY = y;
     checkClip();
-
-    // cursor
-    if (fine) {
-      ring.x = lerp(ring.x, mouse.x, .18); ring.y = lerp(ring.y, mouse.y, .18);
-      cur.firstElementChild.style.transform = `translate(${mouse.x}px, ${mouse.y}px) translate(-50%, -50%)`;
-      cur.lastElementChild.style.transform = `translate(${ring.x}px, ${ring.y}px) translate(-50%, -50%)`;
-    }
 
     if (!reduce) {
       // hero
